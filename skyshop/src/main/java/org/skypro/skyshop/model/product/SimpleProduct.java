@@ -28,9 +28,4 @@ this.price=price;
 
     }
 
-
-    @Override
-    public UUID getId() {
-        return UUID.randomUUID();
-    }
 }

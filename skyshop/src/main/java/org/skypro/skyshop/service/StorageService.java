@@ -23,12 +23,12 @@ public class StorageService {
     }
     private void initializeTestData() {
         // Создаем и добавляем тестовые продукты
-        Product laptop = new SimpleProduct("Ноутбук", 75000, UUID.randomUUID());
-        Product phone = new DiscountedProduct("Смартфон", 35000, 15, UUID.randomUUID());
-        Product headphones = new FixPriceProduct("Наушники", UUID.randomUUID());
-        Product tablet = new SimpleProduct("Планшет", 25000, UUID.randomUUID());
-        Product charger = new SimpleProduct("Зарядное устройство", 1500, UUID.randomUUID());
-        Product mouse = new SimpleProduct("Мышь", 1200, UUID.randomUUID());
+        Product laptop = new SimpleProduct("Ноутбук", 75000,  UUID.fromString("11111111-1111-1111-1111-111111111111"));
+        Product phone = new DiscountedProduct("Смартфон", 35000, 15,  UUID.fromString("22222222-2222-2222-2222-222222222222"));
+        Product headphones = new FixPriceProduct("Наушники", UUID.fromString("33333333-3333-3333-3333-333333333333"));
+        Product tablet = new SimpleProduct("Планшет", 25000, UUID.fromString("44444444-4444-4444-4444-444444444444"));
+        Product charger = new SimpleProduct("Зарядное устройство", 1500,  UUID.fromString("55555555-5555-5555-5555-555555555555"));
+        Product mouse = new SimpleProduct("Мышь", 1200,  UUID.fromString("66666666-6666-6666-6666-666666666666"));
 
         productStorage.put(laptop.getId(), laptop);
         productStorage.put(phone.getId(), phone);
@@ -118,5 +118,6 @@ public class StorageService {
         result.addAll(articleStorage.values());
         return result;
     }
+
 }
 

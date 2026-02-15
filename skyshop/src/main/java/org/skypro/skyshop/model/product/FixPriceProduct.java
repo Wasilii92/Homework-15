@@ -25,9 +25,4 @@ private static final int FIXED_PRICE = 5000;
 
     }
 
-
-    @Override
-    public UUID getId() {
-        return UUID.randomUUID();
-    }
 }
