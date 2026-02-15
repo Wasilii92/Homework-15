@@ -3,6 +3,7 @@ package org.skypro.skyshop.service;
 import org.skypro.skyshop.model.basket.BasketItem;
 import org.skypro.skyshop.model.basket.ProductBasket;
 import org.skypro.skyshop.model.basket.UserBasket;
+import org.skypro.skyshop.model.exeption.NoSuchProductException;
 import org.skypro.skyshop.model.product.Product;
 import org.springframework.stereotype.Service;
 
@@ -22,7 +23,7 @@ public class BasketService {
     }
     public void addProduct(UUID id) {
         storageService.getProductById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Продукт с id " + id + " не найден"));
+                .orElseThrow(() -> new NoSuchProductException("Продукт с id " + id + " не найден"));
         productBasket.addProduct(id);
     }
     public UserBasket getUserBasket() {
@@ -30,7 +31,7 @@ public class BasketService {
         List<BasketItem> items = basketMap.entrySet().stream()
                 .map(entry -> {
                     Product product = storageService.getProductById(entry.getKey())
-                            .orElseThrow(() -> new IllegalStateException("Продукт с id " + entry.getKey() + " не найден в хранилище, но есть в корзине"));
+                            .orElseThrow(() -> new NoSuchProductException("Продукт с id " + entry.getKey() + " не найден в хранилище, но есть в корзине"));
                     return new BasketItem(product, entry.getValue());
                 })
                 .collect(Collectors.toList());
