@@ -34,8 +34,4 @@ public class DiscountedProduct extends Product {
         return getName() + ": " + getPrice() + " (" + discount + "%)";
     }
 
-    @Override
-    public UUID getId() {
-        return UUID.randomUUID();
-    }
 }

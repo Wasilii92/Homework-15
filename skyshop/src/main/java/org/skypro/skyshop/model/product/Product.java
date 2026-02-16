@@ -11,10 +11,9 @@ public abstract class Product implements Searchable {
     private final UUID id;
 
 
-
-public Product(String name, UUID id) {
-    this.id = id;
-    if (name == null || name.isBlank()) {
+    public Product(String name, UUID id1) {
+        this.id = id1;
+        if (name == null || name.isBlank()) {
         throw new IllegalArgumentException("Название продукта не может быть пустым");
     }
         this.name = name;
@@ -51,5 +50,10 @@ public Product(String name, UUID id) {
     @Override
     public int hashCode() {
         return Objects.hash(name);
+    }
+
+    @Override
+    public UUID getId() {            // реализация метода
+        return id;
     }
 }
