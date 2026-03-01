@@ -1,7 +1,7 @@
 package org.skypro.skyshop.controller;
 
-import org.skypro.skyshop.model.exeption.NoSuchProductException;
-import org.skypro.skyshop.model.exeption.ShopError;
+import org.skypro.skyshop.model.exception.NoSuchProductException;
+import org.skypro.skyshop.model.exception.ShopError;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;

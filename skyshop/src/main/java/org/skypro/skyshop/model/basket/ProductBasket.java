@@ -14,9 +14,8 @@ public class ProductBasket {
     private final Map<UUID, Integer> basket = new HashMap<>();
 
     public void addProduct(UUID id) {
-
-        basket.put(id, basket.getOrDefault(id, 0) + 1);
-
+        basket.computeIfAbsent(id, k -> 0);
+        basket.computeIfPresent(id, (k, v) -> v + 1);
     }
 
     public Map<UUID, Integer> getBasket() {
